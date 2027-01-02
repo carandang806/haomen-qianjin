@@ -1,52 +1,15 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>豪门千金逆袭记</title><style>
+<title>豪门千金逆袭记｜交付页</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff5f8,#ffe3ee);color:#2b2b33;min-height:100vh}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1{font-size:34px;margin:18px 0 6px}.sub{color:#e7548c;font-weight:700}
-.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(231,84,140,.15);margin-top:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.stat{background:#fff0f6;border-radius:14px;padding:10px 4px;text-align:center}.stat b{display:block;font-size:22px;color:#e7548c}.stat span{font-size:12px;color:#888}
-#text{font-size:18px;line-height:1.85;min-height:150px;white-space:pre-wrap}
-button{display:block;width:100%;margin:12px 0;padding:16px;border:0;border-radius:16px;background:#ff4d8d;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
-button:active{transform:scale(.98)}.ghost{background:#fff;color:#e7548c;border:2px solid #ffb9d2}
-#ending{display:none;text-align:center}.badge{font-size:52px}.small{color:#999;font-size:13px;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px}h1{font-size:32px;margin:10px 0 6px}.sub{color:#e7548c;font-weight:700}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(231,84,140,.15);margin-top:16px;line-height:1.85;font-size:16px}
+a.play{display:block;text-align:center;text-decoration:none;margin:18px 0;padding:18px;border-radius:16px;background:#ff4d8d;color:#fff;font-size:19px;font-weight:800}
+.small{color:#888;font-size:13px;line-height:1.8}b{color:#e7548c}
 </style></head><body><div class="wrap">
-<h1>豪门千金逆袭记</h1><div class="sub">多结局互动小说 · 你的选择决定命运</div>
-<div class="stats"><div class="stat"><b id="s_money">50</b><span>财富</span></div><div class="stat"><b id="s_love">50</b><span>爱情</span></div><div class="stat"><b id="s_career">50</b><span>事业</span></div><div class="stat"><b id="s_heart">50</b><span>心性</span></div></div>
-<div class="card"><div id="text"></div><div id="choices"></div>
-<div id="ending"><div class="badge">✦</div><h2 id="endTitle"></h2><p id="endText"></p><p class="small" id="gallery"></p></div></div>
-<button class="ghost" onclick="restart()">重新开始</button>
-<p class="small">玩法：每一步选一个选项，属性会随之变化。通关约10分钟，试试能不能集齐全部结局。</p>
-</div><script>
-const N={
-start:{t:"你叫林晚，18岁生日那天，一辆黑色轿车停在你家小卖部门口。\n\n西装男人递上DNA报告：你是失散18年的沈家千金，沈氏集团唯一的继承人。\n\n可沈家别墅里，已经住着一位被宠了18年的“假千金”沈瑶。她笑着挽住你的手，眼神却冷得像冰。",c:[["坦然入住，不卑不亢",{heart:10,career:5},"dinner"],["先回小卖部跟养父母道别",{heart:15,love:5},"dinner"],["当场质问沈瑶的身份",{career:10,heart:-5},"dinner"]]},
-dinner:{t:"接风宴上，沈瑶“不小心”把红酒洒在你的礼服上，全场安静。\n\n继母皱眉：“晚晚，瑶瑶不是故意的，你别计较。”\n\n所有人都在看你怎么处理这第一场下马威。",c:[["微笑换装，回来继续敬酒",{heart:10,career:10},"school"],["当场指出她是故意的",{career:5,heart:-5},"school"],["哭着跑回房间",{heart:-10,love:5},"school"]]},
-school:{t:"你转入贵族学校。沈瑶的朋友圈已经传遍：真千金是个小卖部土包子。\n\n数学竞赛选拔开始，老师问谁愿意代表学校参赛。沈瑶年年第一，从没输过。",c:[["报名参赛，正面迎战",{career:15,heart:5},"contest"],["低调学习，先摸清底细",{career:10,heart:10},"friend"],["找沈瑶谈判，井水不犯河水",{love:5,heart:5},"friend"]]},
-contest:{t:"竞赛当天，你的准考证不见了。沈瑶站在考场门口，笑得意味深长。\n\n距离开考只剩20分钟。",c:[["找老师补办，冷静应考",{career:15,heart:10},"win"],["怀疑沈瑶，当场对峙",{career:5,heart:-5},"win"],["放弃考试，回去查监控",{career:-5,heart:5},"friend"]]},
-win:{t:"你拿下全市第一，校报头条写着：沈家真千金，一鸣惊人。\n\n沈瑶在走廊拦住你：“别得意，沈家的一切，我守了18年。”",c:[["“那就各凭本事。”",{career:10,heart:10},"company"],["“我没想抢你的。”",{love:10,heart:5},"company"],["转身就走，不接话",{heart:5},"company"]]},
-friend:{t:"班里转来一个男生，叫顾沉。他是顾氏集团的继承人，却总在天台一个人吃饭。\n\n他把伞递给你：“听说你也是被命运推着走的人。”",c:[["接过伞，聊聊彼此的处境",{love:15,heart:5},"company"],["道谢，但保持距离",{career:5,heart:5},"company"],["拒绝，专注自己的事",{career:10,love:-5},"company"]]},
-company:{t:"父亲让你进沈氏实习。沈瑶已经在市场部做了两年，团队都是她的人。\n\n第一个项目：新品牌发布会，预算被砍了一半。",c:[["用小卖部的人脉做平价联名",{money:15,career:15},"crisis"],["照沈瑶的方案走，不出错",{career:5,heart:-5},"crisis"],["熬夜重做方案，赌一把",{career:15,heart:-5},"crisis"]]},
-crisis:{t:"发布会前夜，供应商突然毁约。沈瑶冷笑：“真千金，救场吧。”\n\n顾沉发来消息：需要帮忙，一句话。",c:[["连夜找替代供应商，自己扛",{career:15,heart:10},"truth"],["接受顾沉的帮助",{love:15,money:10},"truth"],["求父亲出面解决",{money:5,career:-10},"truth"]]},
-truth:{t:"发布会大获成功当晚，你收到匿名信：18年前抱错孩子，不是意外。\n\n信里有一张照片，继母年轻时抱着一个婴儿，站在医院后门。",c:[["独自调查，不打草惊蛇",{heart:10,career:10},"final"],["直接拿照片质问继母",{heart:-5,career:10},"final"],["把信烧掉，守住现在的家",{love:10,heart:-5},"final"]]},
-final:{t:"股东大会上，继母联合沈瑶逼你签股权转让书。\n\n父亲病重在医院，顾沉站在门外等你的决定。\n\n这是最后一步。",c:[["拿出调查证据，夺回沈氏",{career:20,money:15},"END"],["签了转让书，带养父母离开",{heart:15,love:10},"END"],["和沈瑶联手，赶走继母",{love:10,career:15},"END"]]}
-};
-let S,node;
-function clamp(v){return Math.max(0,Math.min(100,v))}
-function render(){for(let k of["money","love","career","heart"])document.getElementById("s_"+k).textContent=S[k];
- if(node==="END")return end();
- let n=N[node];document.getElementById("text").textContent=n.t;
- let box=document.getElementById("choices");box.innerHTML="";
- n.c.forEach(ch=>{let b=document.createElement("button");b.textContent=ch[0];b.onclick=()=>{for(let k in ch[1])S[k]=clamp(S[k]+ch[1][k]);node=ch[2];save();render()};box.appendChild(b)})}
-function end(){document.getElementById("choices").innerHTML="";document.getElementById("text").style.display="none";
- let e=document.getElementById("ending");e.style.display="block";
- let avg=(S.money+S.love+S.career+S.heart)/4,idx,t,d;
- if(S.career>=85&&S.money>=70){idx=1;t="结局1 · 沈氏女王";d="你坐上沈氏总裁的位置，沈瑶远走海外。多年后记者问你成功的秘诀，你说：小卖部教会我的，比沈家多。"}
- else if(S.love>=80){idx=2;t="结局2 · 与顾沉并肩";d="你和顾沉联手重组两家集团，婚礼上养父母坐在主桌。你终于有了两个家。"}
- else if(S.heart>=85){idx=3;t="结局3 · 守心之人";d="你放弃股权，回到小卖部开了连锁便利店品牌。沈家的钱没留住你，养父母的爱留住了。"}
- else if(avg>=60){idx=4;t="结局4 · 站稳脚跟";d="你在沈氏站稳了脚跟，和沈瑶保持着微妙的和平。故事还没结束，但你已经不是任人拿捏的那个女孩了。"}
- else{idx=5;t="结局5 · 黯然离场";d="你离开了沈家。回头看那栋别墅时你想：下一次，我不会再退。换个选择，再来一局吧。"}
- document.getElementById("endTitle").textContent=t;document.getElementById("endText").textContent=d;
- let got=JSON.parse(localStorage.getItem("endings")||"[]");if(!got.includes(idx))got.push(idx);localStorage.setItem("endings",JSON.stringify(got));
- document.getElementById("gallery").textContent="已解锁结局 "+got.length+" / 5";localStorage.removeItem("save")}
-function save(){localStorage.setItem("save",JSON.stringify({S,node}))}
-function restart(){S={money:50,love:50,career:50,heart:50};node="start";document.getElementById("text").style.display="block";document.getElementById("ending").style.display="none";save();render()}
-let sv=JSON.parse(localStorage.getItem("save")||"null");if(sv){S=sv.S;node=sv.node}else{S={money:50,love:50,career:50,heart:50};node="start"}render();
-</script></body></html>
+<h1>豪门千金逆袭记</h1><div class="sub">18个结局 · 你的选择决定命运</div>
+<a class="play" href="./game.html">▶ 点这里开始玩</a>
+<div class="card"><b>怎么玩</b><br>不用下载，点上面的按钮就能玩。每个选择都会改变财富、爱情、事业、心性四项数值，数值不同，走向和结局完全不同。夺权、离开、联手三条路线，一共18个结局。</div>
+<div class="card"><b>刷结局小提示</b><br>· 想走夺权线：多选反击、查账、拉拢董事会，事业和财富往高了走。<br>· 想走离开线：多选攒钱、学技能、拒绝讨好，心性和财富是关键。<br>· 想走联手线：别把假千金逼到绝路，留合作的选项，爱情和心性别太低。<br>玩到结局后点“重新开始”就能重刷，结局图鉴会记录你解锁了几个。</div>
+<div class="card"><b>常见问题</b><br>打不开？复制链接到手机自带浏览器打开，或关掉重开。<br>进度没了？存档存在当前浏览器里，换浏览器或清缓存会重置，尽量用同一个浏览器玩。<br>还要付费吗？不用，一次购买，18个结局随便刷。<br><span class="small">还不行就私信卖家，截图说明卡在哪一步。</span></div>
+<p class="small">本页为购买后交付页，请收藏链接，方便下次继续玩。</p>
+</div></body></html>
